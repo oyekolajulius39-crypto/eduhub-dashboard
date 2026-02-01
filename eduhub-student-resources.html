@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>EduHub - Student Resources Platform</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#3b82f6",
+                "secondary": "#8b5cf6",
+                "accent": "#06b6d4",
+                "success": "#10b981",
+                "warning": "#f59e0b",
+                "danger": "#ef4444",
+                "background-light": "#f8fafc",
+                "background-dark": "#0f172a",
+                "surface-dark": "#1e293b",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+            },
+          },
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+        
+        .gradient-accent {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+        }
+        
+        .gradient-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="w-72 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark h-full flex flex-col p-5">
+        <div class="flex flex-col gap-6 flex-1">
+            <!-- Brand Section -->
+            <div class="flex items-center gap-3 px-2">
+                <div class="gradient-primary p-2.5 rounded-xl text-white shadow-lg shadow-primary/30">
+                    <span class="material-symbols-outlined text-[32px]">school</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">EduHub</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Student Portal</p>
+                </div>
+            </div>
+            
+            <!-- Student Profile Card -->
+            <div class="gradient-primary rounded-xl p-4 text-white relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="size-12 rounded-full bg-white/20 border-2 border-white/30 flex items-center justify-center text-xl font-bold">
+                            JD
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">Jordan Davis</h3>
+                            <p class="text-xs text-white/80">Computer Science</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-white/80">Current GPA</p>
+                            <p class="text-2xl font-bold">3.85</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs text-white/80">Year</p>
+                            <p class="text-lg font-bold">Junior</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+            </div>
+            
+            <!-- Nav Links -->
+            <nav class="flex flex-col gap-1.5">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl gradient-primary text-white shadow-lg shadow-primary/20" href="#">
+                    <span class="material-symbols-outlined text-[22px]">dashboard</span>
+                    <p class="text-sm font-semibold">Dashboard</p>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+                    <p class="text-sm font-medium">Schedule</p>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">library_books</span>
+                    <p class="text-sm font-medium">Courses</p>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">assignment</span>
+                    <p class="text-sm font-medium">Assignments</p>
+                    <span class="ml-auto bg-danger text-white text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">grade</span>
+                    <p class="text-sm font-medium">Grades</p>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">folder</span>
+                    <p class="text-sm font-medium">Resources</p>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                    <span class="material-symbols-outlined text-[22px]">forum</span>
+                    <p class="text-sm font-medium">Study Groups</p>
+                </a>
+            </nav>
+        </div>
+        
+        <div class="flex flex-col gap-1.5 border-t border-slate-200 dark:border-slate-800 pt-4">
+            <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                <span class="material-symbols-outlined text-[22px]">settings</span>
+                <p class="text-sm font-medium">Settings</p>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+                <span class="material-symbols-outlined text-[22px]">help</span>
+                <p class="text-sm font-medium">Help & Support</p>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Navigation Bar -->
+        <header class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-background-dark/90 backdrop-blur-xl px-8 py-4">
+            <div class="flex items-center gap-6">
+                <div>
+                    <h2 class="text-2xl font-bold">Welcome back, Jordan! 👋</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Sunday, February 01, 2026</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="relative w-80">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+                    <input class="w-full bg-slate-100 dark:bg-surface-dark border-none rounded-xl pl-11 pr-4 py-3 text-sm focus:ring-2 focus:ring-primary placeholder:text-slate-500" placeholder="Search courses, resources..."/>
+                </div>
+                
+                <button class="relative flex items-center justify-center bg-slate-100 dark:bg-surface-dark text-slate-700 dark:text-white size-11 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+                    <span class="material-symbols-outlined text-[22px]">notifications</span>
+                    <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-danger rounded-full border-2 border-white dark:border-surface-dark"></span>
+                </button>
+                
+                <div class="size-11 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold cursor-pointer hover:shadow-lg transition-all">
+                    JD
+                </div>
+            </div>
+        </header>
+        
+        <div class="p-8 max-w-[1600px] mx-auto w-full">
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="size-12 rounded-xl gradient-primary text-white flex items-center justify-center shadow-lg shadow-primary/30">
+                            <span class="material-symbols-outlined text-[24px]">school</span>
+                        </div>
+                        <span class="text-xs font-bold text-success bg-success/10 px-3 py-1 rounded-lg">Active</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">6</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Active Courses</p>
+                </div>
+                
+                <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="size-12 rounded-xl bg-warning/10 text-warning flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[24px]">assignment</span>
+                        </div>
+                        <span class="text-xs font-bold text-danger bg-danger/10 px-3 py-1 rounded-lg">Due Soon</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">3</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Pending Assignments</p>
+                </div>
+                
+                <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="size-12 rounded-xl gradient-success text-white flex items-center justify-center shadow-lg shadow-success/30">
+                            <span class="material-symbols-outlined text-[24px]">workspace_premium</span>
+                        </div>
+                        <span class="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-lg">↑ 0.12</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">3.85</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Current GPA</p>
+                </div>
+                
+                <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="size-12 rounded-xl gradient-accent text-white flex items-center justify-center shadow-lg shadow-accent/30">
+                            <span class="material-symbols-outlined text-[24px]">local_fire_department</span>
+                        </div>
+                        <span class="text-xs font-bold text-success bg-success/10 px-3 py-1 rounded-lg">+2 days</span>
+                    </div>
+                    <p class="text-3xl font-bold mb-1">12</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Study Streak (days)</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Section: Main Content -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Upcoming Classes -->
+                    <section>
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-xl font-bold">Today's Schedule</h3>
+                            <button class="text-primary text-sm font-semibold hover:underline flex items-center gap-1">
+                                View Full Calendar
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center gap-1 w-20 flex-shrink-0">
+                                        <p class="text-xs font-bold text-slate-500 uppercase">Time</p>
+                                        <div class="gradient-primary text-white rounded-xl px-3 py-2 text-center">
+                                            <p class="text-lg font-bold">9:00</p>
+                                            <p class="text-xs">AM</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <div>
+                                                <h4 class="font-bold text-base mb-1">Data Structures & Algorithms</h4>
+                                                <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                                    <span class="material-symbols-outlined text-[16px]">location_on</span>
+                                                    Room 301, Engineering Building
+                                                </p>
+                                            </div>
+                                            <span class="px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-bold">Lecture</span>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                                Prof. Martinez
+                                            </span>
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                                90 minutes
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200 dark:border-slate-800">
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center gap-1 w-20 flex-shrink-0">
+                                        <p class="text-xs font-bold text-slate-500 uppercase">Time</p>
+                                        <div class="gradient-accent text-white rounded-xl px-3 py-2 text-center">
+                                            <p class="text-lg font-bold">2:00</p>
+                                            <p class="text-xs">PM</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <div>
+                                                <h4 class="font-bold text-base mb-1">Database Management Systems</h4>
+                                                <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                                    <span class="material-symbols-outlined text-[16px]">computer</span>
+                                                    Lab 205, Computer Science Wing
+                                                </p>
+                                            </div>
+                                            <span class="px-3 py-1 rounded-lg bg-success/10 text-success text-xs font-bold">Lab</span>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">person</span>
+                                                Dr. Chen
+                                            </span>
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                                120 minutes
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-5 border border-slate-200 dark:border-slate-800 opacity-60">
+                                <div class="flex gap-4">
+                                    <div class="flex flex-col items-center gap-1 w-20 flex-shrink-0">
+                                        <p class="text-xs font-bold text-slate-500 uppercase">Time</p>
+                                        <div class="bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-xl px-3 py-2 text-center">
+                                            <p class="text-lg font-bold">4:30</p>
+                                            <p class="text-xs">PM</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-start justify-between mb-2">
+                                            <div>
+                                                <h4 class="font-bold text-base mb-1">Study Group - AI Project</h4>
+                                                <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                                    <span class="material-symbols-outlined text-[16px]">groups</span>
+                                                    Library, Study Room 3
+                                                </p>
+                                            </div>
+                                            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold">Group</span>
+                                        </div>
+                                        <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">group</span>
+                                                5 members
+                                            </span>
+                                            <span class="flex items-center gap-1">
+                                                <span class="material-symbols-outlined text-[16px]">schedule</span>
+                                                60 minutes
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Recent Courses -->
+                    <section>
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-xl font-bold">My Courses</h3>
+                            <button class="text-primary text-sm font-semibold hover:underline">View All Courses</button>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-14 rounded-xl gradient-primary text-white flex items-center justify-center shadow-lg shadow-primary/30 text-xl font-bold">
+                                        CS
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg bg-success/10 text-success text-xs font-bold">92%</span>
+                                </div>
+                                <h4 class="font-bold text-base mb-1">Computer Networks</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">CS-401 • Prof. Johnson</p>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-500">Progress</span>
+                                        <span class="text-primary">12/16 modules</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="gradient-primary h-full rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-14 rounded-xl gradient-accent text-white flex items-center justify-center shadow-lg shadow-accent/30 text-xl font-bold">
+                                        AI
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg bg-success/10 text-success text-xs font-bold">88%</span>
+                                </div>
+                                <h4 class="font-bold text-base mb-1">Artificial Intelligence</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">CS-425 • Dr. Williams</p>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-500">Progress</span>
+                                        <span class="text-accent">9/14 modules</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="gradient-accent h-full rounded-full" style="width: 64%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-14 rounded-xl bg-purple-500 text-white flex items-center justify-center shadow-lg shadow-purple-500/30 text-xl font-bold">
+                                        DB
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg bg-warning/10 text-warning text-xs font-bold">85%</span>
+                                </div>
+                                <h4 class="font-bold text-base mb-1">Database Systems</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">CS-315 • Dr. Chen</p>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-500">Progress</span>
+                                        <span class="text-purple-500">11/15 modules</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="bg-purple-500 h-full rounded-full" style="width: 73%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-white dark:bg-surface-dark rounded-2xl p-6 border border-slate-200 dark:border-slate-800">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="size-14 rounded-xl gradient-success text-white flex items-center justify-center shadow-lg shadow-success/30 text-xl font-bold">
+                                        WD
+                                    </div>
+                                    <span class="px-3 py-1 rounded-lg bg-success/10 text-success text-xs font-bold">95%</span>
+                                </div>
+                                <h4 class="font-bold text-base mb-1">Web Development</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">CS-280 • Prof. Anderson</p>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span class="text-slate-500">Progress</span>
+                                        <span class="text-success">14/16 modules</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                                        <div class="gradient-success h-full rounded-full" style="width: 87.5%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Right Section: Sidebar -->
+                <div class="space-y-8">
+                    <!-- Assignments Due -->
+                    <section class="bg-white dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="text-lg font-bold">Upcoming Deadlines</h3>
+                            <span class="text-xs font-bold text-danger bg-danger/10 px-3 py-1.5 rounded-lg">3 Due</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex gap-3 p-3 rounded-xl bg-danger/5 border border-danger/20">
+                                <div class="size-10 rounded-lg bg-danger/10 text-danger flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]">assignment</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-sm mb-1">AI Project Report</h4>
+                                    <p class="text-xs text-slate-500 mb-2">CS-425 • Due Tomorrow</p>
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-danger h-full rounded-full" style="width: 60%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-danger">60%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3 p-3 rounded-xl bg-warning/5 border border-warning/20">
+                                <div class="size-10 rounded-lg bg-warning/10 text-warning flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]">code</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-sm mb-1">Network Simulator</h4>
+                                    <p class="text-xs text-slate-500 mb-2">CS-401 • Due in 3 days</p>
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-warning h-full rounded-full" style="width: 40%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-warning">40%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3 p-3 rounded-xl bg-primary/5 border border-primary/20">
+                                <div class="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[20px]">description</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-bold text-sm mb-1">DB Design Document</h4>
+                                    <p class="text-xs text-slate-500 mb-2">CS-315 • Due in 5 days</p>
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-1 bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                            <div class="bg-primary h-full rounded-full" style="width: 25%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-primary">25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold transition-all">
+                            View All Assignments
+                        </button>
+                    </section>
+                    
+                    <!-- Study Resources -->
+                    <section class="bg-white dark:bg-surface-dark rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                        <h3 class="text-lg font-bold mb-5">Quick Resources</h3>
+                        
+                        <div class="space-y-3">
+                            <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                                <div class="size-10 rounded-lg gradient-primary text-white flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">book</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Digital Library</p>
+                                    <p class="text-xs text-slate-500">Access e-books & papers</p>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+                            </a>
+                            
+                            <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                                <div class="size-10 rounded-lg gradient-accent text-white flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">video_library</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Lecture Recordings</p>
+                                    <p class="text-xs text-slate-500">Watch past lectures</p>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+                            </a>
+                            
+                            <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                                <div class="size-10 rounded-lg bg-purple-500 text-white flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">quiz</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Practice Tests</p>
+                                    <p class="text-xs text-slate-500">Test your knowledge</p>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+                            </a>
+                            
+                            <a href="#" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                                <div class="size-10 rounded-lg gradient-success text-white flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">forum</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-bold">Discussion Forum</p>
+                                    <p class="text-xs text-slate-500">Ask questions</p>
+                                </div>
+                                <span class="material-symbols-outlined text-slate-400">arrow_forward</span>
+                            </a>
+                        </div>
+                    </section>
+                    
+                    <!-- Study Motivation -->
+                    <section class="gradient-primary rounded-2xl p-6 text-white overflow-hidden relative shadow-xl shadow-primary/30">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined text-[32px]">emoji_events</span>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Keep it Up!</h3>
+                            <p class="text-sm text-white/90 mb-4">You're on a 12-day study streak. Stay consistent to reach your goals!</p>
+                            
+                            <div class="flex gap-2 mb-4">
+                                <div class="flex-1 bg-white/20 rounded-lg p-3 text-center">
+                                    <p class="text-2xl font-bold">28</p>
+                                    <p class="text-xs text-white/80">Hours studied</p>
+                                </div>
+                                <div class="flex-1 bg-white/20 rounded-lg p-3 text-center">
+                                    <p class="text-2xl font-bold">15</p>
+                                    <p class="text-xs text-white/80">Tasks done</p>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full py-2.5 bg-white text-primary rounded-lg font-bold text-sm hover:bg-white/90 transition-all">
+                                View Statistics
+                            </button>
+                        </div>
+                        <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+                        <div class="absolute -left-4 top-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
